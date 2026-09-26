@@ -1,5 +1,3 @@
-# Collision API
-
 Axiomata supplies collision math and runtime systems for structures whose solid shape comes from authored model geometry rather than one entity AABB.
 
 ## Structure contract

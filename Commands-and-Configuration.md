@@ -1,5 +1,3 @@
-# Commands and Configuration
-
 ## Give a blueprint
 
 Permission level 2 is required.

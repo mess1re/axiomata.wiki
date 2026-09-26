@@ -1,5 +1,3 @@
-# Blockbench Tool
-
 `tools/blockbench/axiomata_sections.js` assigns model cubes to construction sections.
 
 ## Install

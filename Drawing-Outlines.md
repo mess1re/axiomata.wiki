@@ -1,5 +1,3 @@
-# Drawing Outlines
-
 A blueprint appears in the drawing table only when it has an outline with the same ID.
 
 ## Files

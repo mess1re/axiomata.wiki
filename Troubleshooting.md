@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## A blueprint is missing from the drawing table
 
 - The definition must be under `data/<namespace>/blueprints/`.

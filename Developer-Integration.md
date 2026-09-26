@@ -1,5 +1,3 @@
-# Developer Integration
-
 ## Dependency
 
 ```kotlin

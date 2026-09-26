@@ -1,5 +1,3 @@
-# Blueprint Data
-
 ## File location and ID
 
 Place one definition in:

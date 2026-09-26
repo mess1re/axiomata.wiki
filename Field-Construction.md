@@ -1,5 +1,3 @@
-# Field Construction
-
 ## Placement
 
 The placement preview uses the finished entity's bounds and the player's facing.

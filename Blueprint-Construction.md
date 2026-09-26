@@ -1,5 +1,3 @@
-# Blueprint Construction
-
 ## Draw a blueprint
 
 1. Open a drawing table.
