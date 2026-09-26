@@ -5,6 +5,7 @@
 **Blueprints**
 
 - [Blueprint Construction](Blueprint-Construction)
+- [Items and Recipes](Items-and-Recipes)
 - [Blueprint Data](Blueprint-Data)
 - [Drawing Outlines](Drawing-Outlines)
 - [Field Construction](Field-Construction)
