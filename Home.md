@@ -16,15 +16,3 @@ Axiomata provides blueprint construction and model-based geometry for large obje
 6. Carry the requested materials and right-click the highlighted machine section with the hammer until construction is complete.
 
 See the [Player Guide](Player-Guide) for the complete workflow.
-
-## Documentation
-
-- [Player Guide](Player-Guide)
-- [Blueprint Data](Blueprint-Data)
-- [Drawing Outlines](Drawing-Outlines)
-- [Field Construction](Field-Construction)
-- [Commands and Configuration](Commands-and-Configuration)
-- [Developer Integration](Developer-Integration)
-- [Blockbench Tool](Blockbench-Tool)
-- [Collision API](Collision-API)
-- [Troubleshooting](Troubleshooting)
