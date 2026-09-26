@@ -7,6 +7,7 @@
 - [Field Construction](Field-Construction)
 - [Commands and Configuration](Commands-and-Configuration)
 - [Developer Integration](Developer-Integration)
+- [Blockbench Tool](Blockbench-Tool)
 - [Collision API](Collision-API)
 - [Troubleshooting](Troubleshooting)
 

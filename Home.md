@@ -1,15 +1,10 @@
-# Axiomata Wiki
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mess1re/axiomata/main/src/main/resources/axiomata.png" alt="Axiomata" width="192">
+</p>
 
-Axiomata provides shared blueprint, staged-construction and model-collision systems for Minecraft content mods. Axiomata does not add machines of its own; content mods register the results, while mods and data packs can supply their blueprint definitions.
+# Axiomata
 
-## Supported versions
-
-| Minecraft | Loader | Java |
-| --- | --- | --- |
-| 1.20.1 | Forge | 17 |
-| 1.21.1 | NeoForge | 21 |
-
-[Architectury API](https://modrinth.com/mod/architectury-api) is required. Recipes are intended to be viewed with JEI or another recipe viewer.
+Axiomata provides blueprint construction and model-based geometry for large objects that do not fit Minecraft's usual block or single-hitbox entity systems.
 
 ## Player workflow
 
@@ -20,7 +15,7 @@ Axiomata provides shared blueprint, staged-construction and model-collision syst
 5. Use the hammer or blueprint. Direct recipes produce an item; field recipes place an unfinished machine.
 6. Carry the requested materials and right-click the highlighted machine section with the hammer until construction is complete.
 
-See [Player Guide](Player-Guide) for the complete workflow.
+See the [Player Guide](Player-Guide) for the complete workflow.
 
 ## Documentation
 
@@ -30,5 +25,6 @@ See [Player Guide](Player-Guide) for the complete workflow.
 - [Field Construction](Field-Construction)
 - [Commands and Configuration](Commands-and-Configuration)
 - [Developer Integration](Developer-Integration)
+- [Blockbench Tool](Blockbench-Tool)
 - [Collision API](Collision-API)
 - [Troubleshooting](Troubleshooting)

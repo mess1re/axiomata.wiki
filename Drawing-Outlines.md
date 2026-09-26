@@ -35,7 +35,7 @@ The decoded mask length must be `resolution × resolution ÷ 8` bytes. An empty 
 
 ## Generating the pair
 
-Do not write the base64 mask by hand. The Siegeworks repository contains the current reference generator:
+Do not write the base64 mask by hand. Axiomata includes a generator:
 
 ```text
 tools/build_blueprint_outlines.py
@@ -45,6 +45,14 @@ It converts black ink on white paper into:
 
 - a transparent 256×256 guide texture;
 - a 128×128 server mask;
-- the outline JSON with the correct cell count.
+- the outline JSON with the correct cell count and namespace.
 
-Change the namespace in the generated `texture` field when using the script for another mod. The texture and mask must come from the same source image or the visible guide and server scoring will disagree.
+It requires Pillow and takes the source directory, texture output directory, data output directory and namespace:
+
+```text
+python tools/build_blueprint_outlines.py <source> <textures> <data> <namespace>
+```
+
+Subdirectories under `<source>` are preserved in both outputs.
+
+The texture and mask must come from the same source image or the visible guide and server scoring will disagree.

@@ -2,32 +2,20 @@
 
 ## Dependency
 
-Axiomata's Maven coordinate is:
-
-```text
-me.mss1r:axiomata:<axiomata-version>+<minecraft-version>
-```
-
-For local development, publish Axiomata to Maven Local and add:
-
 ```kotlin
 repositories {
-    mavenLocal()
+    maven("https://jitpack.io")
     maven("https://maven.architectury.dev/")
 }
 
 dependencies {
-    // Forge 1.20.1
-    "modImplementation"("me.mss1r:axiomata:0.1.1-dev+1.20.1")
-    "modImplementation"("dev.architectury:architectury-forge:9.2.14")
-
-    // NeoForge 1.21.1: use implementation instead
-    // implementation("me.mss1r:axiomata:0.1.1-dev+1.21.1")
-    // implementation("dev.architectury:architectury-neoforge:13.0.11")
+    implementation("com.github.mess1re.axiomata:${minecraftVersion}-${loader}:${axiomataVersion}")
 }
 ```
 
-Declare both `axiomata` and `architectury` in the loader metadata. Replace development versions with the release used by the target mod.
+`minecraftVersion` and `loader` select the matching build; `axiomataVersion` is the release tag. ForgeGradle projects should pass the coordinate through `fg.deobf(...)`.
+
+Declare both `axiomata` and Architectury API in the loader metadata.
 
 ## Add a drawable blueprint
 
@@ -88,6 +76,8 @@ assets/<namespace>/construction/<model>.json
 ```
 
 They contain `boneCubes` counts and named `sections` mapping bone names to cube indices. Read both through `BlueprintConstructionVisuals`. Section names must match the blueprint stages.
+
+The [Blockbench Tool](Blockbench-Tool) stores these section assignments in the model. Exporting the two construction resources remains the integrating mod's responsibility.
 
 ## Public blueprint API
 

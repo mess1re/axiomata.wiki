@@ -28,10 +28,13 @@ Use `CollisionGroup.fixed` for static groups. Use `CollisionPose` for synchroniz
 | `StructureInteractionPicker` | Ray-pick authored geometry instead of the entity AABB |
 | `StructureClimbingSystem` | Climbable model regions and guided climbing state |
 | `StructurePathfindingSystem.blocked` | Mark solid geometry as blocked for path evaluators |
+| `StructureTerrainCollision` | Clamp structure movement against blocks and recover existing overlap |
 
 Call `StructureMotionSystem.tickStructure(this)` once per structure tick when moving geometry must carry nearby entities. Otherwise register and unregister through `StructureCollisionSystem` with the entity lifecycle.
 
 Vanilla `WalkNodeEvaluator` integration is supplied by Axiomata. A mod with a custom path evaluator must call `StructurePathfindingSystem.blocked(mob, x, y, z)` from its own node test.
+
+Use `StructureTerrainCollision.clampMovement` before moving a structure through terrain. `canOccupy` checks a proposed root transform, while `unstick` is intended for structures already intersecting newly placed or loaded blocks. The caller decides which authored groups should be excluded, such as wheels or animated parts that are not part of the rigid footprint.
 
 ## Authored geometry
 
