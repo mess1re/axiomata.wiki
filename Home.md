@@ -4,15 +4,6 @@
 
 # Axiomata
 
-Axiomata provides blueprint construction and model-based geometry for large objects that do not fit Minecraft's usual block or single-hitbox entity systems.
+Axiomata provides the foundation for complex objects that players build and interact with directly in the world, beyond the usual item, block and single-hitbox entity systems.
 
-## Player workflow
-
-1. Craft a drawing table, ink and a construction hammer.
-2. Put paper and ink into the table, select a blueprint and trace its outline.
-3. Take the finished blueprint.
-4. Hold the blueprint in the off hand and the construction hammer in the main hand.
-5. Use the hammer or blueprint. Direct recipes produce an item; field recipes place an unfinished machine.
-6. Carry the requested materials and right-click the highlighted machine section with the hammer until construction is complete.
-
-See the [Player Guide](Player-Guide) for the complete workflow.
+Its blueprint system covers drawing quality and staged construction. Its model-based geometry is used for collision, interaction, moving surfaces, climbing and pathfinding. Content, models and gameplay rules remain in the mods that use the library.

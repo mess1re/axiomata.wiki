@@ -1,4 +1,4 @@
-# Player Guide
+# Blueprint Construction
 
 ## Draw a blueprint
 

@@ -15,8 +15,8 @@ Permission level 2 is required.
 Examples:
 
 ```text
-/axiomata blueprint give siegeworks:arcballista
-/axiomata blueprint give siegeworks:arcballista clean @p
+/axiomata blueprint give example:machine
+/axiomata blueprint give example:machine clean @p
 ```
 
 ## Server config
