@@ -1,3 +1,16 @@
+![Drawing table interface](images/drawing-table.png)
+
+| Marker | Area |
+| ---: | --- |
+| **1** | Available blueprints |
+| **2** | Drawing sheet |
+| **3** | Materials required by the selected blueprint |
+| **4** | Paper slot |
+| **5** | Ink slot |
+| **6** | Finished blueprint |
+| **7** | Outline coverage |
+| **8** | Mistake budget used |
+
 ## Draw a blueprint
 
 1. Open a drawing table.
