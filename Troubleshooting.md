@@ -45,3 +45,7 @@ Drawing quality changes field-construction material totals. Also verify that all
 ## Config changes affect the wrong world
 
 `axiomata-server.toml` is stored per world. Edit the copy under the active world's `serverconfig` directory and restart the server.
+
+## An update notice appears in chat
+
+Set `[updates].showNotice = false` in `config/axiomata-client.toml` to hide the download link. No jars are downloaded or installed automatically. See [Commands and Configuration](Commands-and-Configuration#client-config-and-update-notices).

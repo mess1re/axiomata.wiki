@@ -110,3 +110,5 @@ BlueprintEvents.RECIPE_CHECK.register(event -> {
 ```
 
 `USED` reports successful blueprint use, not completion of later construction stages.
+
+`BlueprintUsedEvent.placed()` returns the entity placed by field construction. It is `null` for a result given to the player's inventory. Use it when an integration needs the new construction site, for example to assign its owner.
