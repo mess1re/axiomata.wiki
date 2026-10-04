@@ -12,7 +12,7 @@ The placement preview uses the finished entity's bounds and the player's facing.
 
 - The target and sampled points under the result footprint must contain water.
 - The entity bounds must be free of collision and other unfinished machines.
-- The blueprint must specify `preview_entity`.
+- The blueprint must specify `result.entity`.
 
 The real result entity is placed immediately in an unfinished state. Axiomata does not swap a separate construction-site entity for the result at completion.
 
@@ -44,3 +44,11 @@ Sneak-right-click with the construction hammer.
 3. If nothing has been built, the unfinished entity is removed.
 
 Completed results are no longer handled by Axiomata's construction interaction. Maintenance or dismantling of finished content belongs to the consuming mod.
+
+## Ending a build early
+
+When a blueprint sets `minStages`, sneak-attack the unfinished result with the construction hammer once that many stages stand. The build ends where it is and the result is finished with only the stages built. Each hammer hit reports whether the build can already end there. See [Blueprint Data](Blueprint-Data#ending-a-build-early).
+
+## Starter items
+
+A blueprint with a `starter` can be opened without a drawn blueprint: hold the starter item in the off hand and the hammer in the main hand. The build begins with the stages the item already represents, and the item is consumed when construction starts.

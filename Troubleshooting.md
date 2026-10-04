@@ -3,8 +3,8 @@
 - The definition must be under `data/<namespace>/blueprints/`.
 - A matching outline must be under `data/<namespace>/blueprint_outlines/`.
 - The definition and outline IDs must match exactly.
-- All item and preview-entity IDs must exist.
-- Water deployment must specify `preview_entity`.
+- All item, tag and entity IDs must be valid; the log names the field at fault.
+- Water placement must specify `result.entity`.
 - `index.json` is ignored.
 
 Check the server log for `Skipping blueprint`, `Skipping outline` or `Failed to load`, then run `/reload`.
