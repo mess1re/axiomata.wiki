@@ -49,6 +49,7 @@ Each stage lists its own materials. The blueprint's total cost is the sum of its
 | `minStages` | no | Stages that must stand before the builder may end the build early. Omit it when every stage must be built. |
 | `starter` | no | An item that starts this build in place of a drawn blueprint. |
 | `outline` | no | Outline ID used at the drawing table. Defaults to the blueprint's own ID. |
+| `returns` | no | `{ "#<tag>": "<item>" }`: the item a tag material is given back as. See [`stages`](#stages). |
 
 Field names are case-sensitive. An unknown field is an error, so a misspelt name is reported instead of being ignored.
 
@@ -89,7 +90,13 @@ Stage names of a crafted blueprint are only shown in its menu.
 | `hits` | no | Base hammer work. Omit it to derive work from the material count and the server config. |
 | `adds` | no | Integers added to `result.data` once this stage stands. |
 
-A material key is an item ID, or a tag ID with `#` in front. A tag accepts any item in it; screens show it as "any of" the tag. Counts must be at least `1`. A stage paid with a tag and refunded, by dismantling or by ending the build during that stage, gives back the first item of the tag.
+A material key is an item ID, or a tag ID with `#` in front. A tag accepts any item in it; screens show it as "any of" and cycle through its items. Counts must be at least `1`.
+
+Ending the build, or taking down a stage that was paid for but not finished, gives back the items that were taken for it. A stage that already stands gives a tag back as its `returns` item, or as the first item of the tag when `returns` does not name one:
+
+```json
+"returns": { "#minecraft:logs": "minecraft:oak_log", "#minecraft:planks": "minecraft:oak_planks" }
+```
 
 Within one stage each item pays for one material only. Materials named by an item are paid first, so `{ "minecraft:oak_log": 6, "#minecraft:logs": 4 }` needs ten logs, six of them oak.
 
@@ -113,7 +120,7 @@ Drawing quality scales the materials and hits of every stage. Values in the file
 }
 ```
 
-Only builds placed in the world can end early; on a crafted blueprint `minStages` and `adds` do nothing and are warned about. Once `minStages` stand, sneak-attack with the hammer to finish the build where it is. The entity receives the sum of `adds` from the stages that were built, through `UnderConstruction.applyBuiltData`: a ladder ended after `section_1` gets `Sections: 1`. `result.data` describes the fully built result.
+Only builds placed in the world can end early; on a crafted blueprint `minStages` and `adds` do nothing and are warned about. Once `minStages` stand, sneak-attack with the hammer to finish the build where it is. When the build is finished, early or in full, the entity receives the sum of `adds` from the stages that were built, through `UnderConstruction.applyBuiltData`: a ladder ended after `section_1` gets `Sections: 1`. `result.data` is written to the result item.
 
 ## `starter`
 
