@@ -8,6 +8,8 @@ data/<namespace>/blueprints/<path>.json
 
 Its ID is `<namespace>:<path>`. Subdirectories are preserved. `index.json` is ignored.
 
+The format does not depend on the game version or the mod loader: the same file works on every Axiomata build.
+
 ## Complete example
 
 ```json
@@ -102,13 +104,20 @@ A starter build has no drawing quality: it costs exactly what the file says. If 
 
 A data pack file at the same path replaces the original completely; fields are not merged. Copy the original from the mod jar and edit the copy. Keep the `section` names: they belong to the entity's model.
 
+A data pack always ranks above the blueprints inside mod jars, on every loader, even where the loader puts mod data above world data packs.
+
 For example, a frame that accepts any planks and takes longer:
 
 ```json
 { "section": "frame", "hits": 20, "materials": { "#minecraft:planks": 12 } }
 ```
 
-A different file name adds a new blueprint instead of replacing one. A new blueprint needs an outline to appear at the drawing table; `outline` can point at an existing one, e.g. `"outline": "example:machine"`.
+A different file name adds a new blueprint instead of replacing one. A new blueprint is obtained in one of two ways:
+
+- drawn at the drawing table, which needs an outline. `outline` can borrow an existing one, e.g. `"outline": "example:machine"`; a drawing of your own is described in [Drawing Outlines](Drawing-Outlines);
+- started from an item set as its `starter`. Any item can be one, and no drawing is involved.
+
+If several blueprints name the same starter item, the item starts the first of them by ID.
 
 ## Errors
 

@@ -1,4 +1,6 @@
-A blueprint appears in the drawing table only when it has an outline with the same ID.
+A blueprint appears in the drawing table only when it has an outline: one with the same ID, or the one its `outline` field names. Borrowing an existing outline needs no files of your own; see [Blueprint Data](Blueprint-Data#overriding-a-blueprint).
+
+A new drawing needs two files: the outline data, which the server sends to clients, and a guide texture, which is a client asset. A data pack alone cannot add the texture; ship it in a resource pack or a mod.
 
 ## Files
 
@@ -33,7 +35,7 @@ The decoded mask length must be `resolution × resolution ÷ 8` bytes. An empty 
 
 ## Generating the pair
 
-Do not write the base64 mask by hand. Axiomata includes a generator:
+Do not write the base64 mask by hand. The Axiomata source repository includes a generator; it is not part of the mod jar:
 
 ```text
 tools/build_blueprint_outlines.py
