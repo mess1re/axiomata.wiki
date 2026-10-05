@@ -56,6 +56,6 @@ The blueprint is consumed when use succeeds, except in creative mode.
 2. Right-click the highlighted section with the construction hammer.
 3. Repeat after the hammer cooldown until the next stage appears.
 
-The full material kit for a stage is removed on its first accepted hit. A hit on the wrong section is rejected when the machine supplies section bounds.
+The full material kit for a stage is removed on its first accepted hit. A hit counts only on the highlighted section, when the model has [construction markup](Developer-Integration#construction-markup).
 
 Sneak-right-click with the hammer to undo work. Partial current-stage work is cleared first; repeated use dismantles completed stages and refunds their materials. Using it before the first stage is built removes the unfinished machine.

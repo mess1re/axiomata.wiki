@@ -31,7 +31,6 @@ See [Blueprint Data](Blueprint-Data) and [Drawing Outlines](Drawing-Outlines). R
 
 > The developer API is being reworked. The Blockbench plugin will export the section file itself, and Axiomata will provide a ready construction component and renderers for GeckoLib and Java entity models. The path below works today, but needs your own exporter and renderer.
 
-
 The deployed entity implements `UnderConstruction` and owns one persistent `BuildProgress`.
 
 ```java
@@ -54,9 +53,9 @@ Save and load `BuildProgress` with the entity NBT. Override these hooks only whe
 
 While `isFullyBuilt()` is false, the consuming entity should block its finished gameplay and render only completed/current construction sections.
 
-## Construction section resources
+## Construction markup
 
-Server hit bounds are data-pack resources:
+Each model has one markup file, loaded with the data packs and sent to clients by the server:
 
 ```text
 data/<namespace>/construction/<model>.json
@@ -64,21 +63,28 @@ data/<namespace>/construction/<model>.json
 
 ```json
 {
+  "boneCubes": { "frame": 4, "wheels": 8 },
   "sections": [
-    { "name": "frame", "box": [-16, 0, -16, 16, 24, 16] }
+    {
+      "name": "frame",
+      "bones": { "frame": [0, 1, 2, 3] },
+      "box": [-16, 0, -16, 16, 24, 16],
+      "parts": [
+        { "center": [0, 0.75, 0], "halfExtent": [1, 0.75, 1], "rotation": [1, 0, 0, 0, 1, 0, 0, 0, 1] }
+      ]
+    }
   ]
 }
 ```
 
-Client render sections are resource-pack assets:
+- `boneCubes`: cube count of every bone with cubes. If the loaded model differs, the client draws it finished instead of highlighting the wrong cubes.
+- `bones`: which cubes of which bones belong to the section, by their index in the bone. The client draws the section from these.
+- `parts`: the same cubes as placed in the model, in entity-local blocks (centre, half size, 3×3 rotation by rows). A hammer blow counts only when it lands on one of them.
+- `box`: the section's envelope in model pixels, used for hits when `parts` is missing.
 
-```text
-assets/<namespace>/construction/<model>.json
-```
+Section names must match the blueprint stages. Read the markup through `BlueprintConstructionVisuals.sections` and `bounds`.
 
-They contain `boneCubes` counts and named `sections` mapping bone names to cube indices. Read both through `BlueprintConstructionVisuals`. Section names must match the blueprint stages.
-
-The [Blockbench Tool](Blockbench-Tool) stores these section assignments in the model. Exporting the two construction resources remains the integrating mod's responsibility.
+The [Blockbench Tool](Blockbench-Tool) stores the section assignments in the model. Writing this file from the model remains the integrating mod's responsibility.
 
 ## Public blueprint API
 
@@ -89,7 +95,7 @@ The [Blockbench Tool](Blockbench-Tool) stores these section assignments in the m
 | `BlueprintPermissions` | Run recipe-use permission checks |
 | `ConstructionDeployer` | Place a blueprint result programmatically |
 | `ConstructionWork` | Apply or undo one unit of work from any `Container` |
-| `BlueprintConstructionVisuals` | Read section maps, hit bounds and translated stage names |
+| `BlueprintConstructionVisuals` | Read construction markup and translated stage names |
 
 `axiomata:construction_hammers` controls which main-hand items can open a blueprint. Field-construction interaction currently uses Axiomata's construction hammer item; adding an unrelated item to the tag alone does not implement hammer strikes.
 

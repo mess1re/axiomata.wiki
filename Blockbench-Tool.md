@@ -2,7 +2,6 @@
 
 > The developer API is being reworked. The Blockbench plugin will export the section file itself, and Axiomata will provide a ready construction component and renderers for GeckoLib and Java entity models. The path below works today, but needs your own exporter and renderer.
 
-
 ## Install
 
 1. Open **File → Plugins** in Blockbench.
@@ -15,4 +14,4 @@ Open the **Build Sections** panel in Edit mode. Create the sections used by the 
 
 The plugin stores `axiomata_sections` on the model and `axiomata_section` on assigned cubes. Marker colors are only a visual aid and can be disabled.
 
-The plugin does not export runtime JSON. An integrating mod's exporter must read those properties and produce the server bounds and client section resources described in [Developer Integration](Developer-Integration#construction-section-resources).
+The plugin does not export runtime JSON. An integrating mod's exporter must read those properties and write the construction markup file described in [Developer Integration](Developer-Integration#construction-markup).
