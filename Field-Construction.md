@@ -14,7 +14,7 @@ The placement preview uses the finished entity's bounds and the player's facing.
 - The entity bounds must be free of collision and other unfinished machines.
 - The blueprint must specify `result.entity`.
 
-The real result entity is placed immediately in an unfinished state. Axiomata does not swap a separate construction-site entity for the result at completion.
+The real result entity is placed immediately in an unfinished state. Axiomata does not swap a separate construction-site entity for the result at completion, so only entities that support construction can be built this way; see [Blueprint Data](Blueprint-Data#what-a-blueprint-can-make).
 
 ## Stage work
 

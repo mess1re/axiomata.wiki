@@ -29,6 +29,9 @@ See [Blueprint Data](Blueprint-Data) and [Drawing Outlines](Drawing-Outlines). R
 
 ## Implement staged construction
 
+> The developer API is being reworked. The Blockbench plugin will export the section file itself, and Axiomata will provide a ready construction component and renderers for GeckoLib and Java entity models. The path below works today, but needs your own exporter and renderer.
+
+
 The deployed entity implements `UnderConstruction` and owns one persistent `BuildProgress`.
 
 ```java

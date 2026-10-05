@@ -1,3 +1,15 @@
+## What a blueprint can make
+
+| Result | Works with | What happens |
+| --- | --- | --- |
+| An item, no `entity` | Any item of any mod | The blueprint menu takes all materials at once and gives the item |
+| An entity whose mod supports construction | Entities written for Axiomata, such as Siegeworks machines | The entity is placed unfinished and built stage by stage with the hammer |
+| Any other entity | — | The blueprint is skipped when the server starts or reloads, with an error in the log |
+
+A datapack can make blueprints of the first two kinds, override existing ones and add starters. An entity that is built in the world needs support from its own mod: it remembers its progress and shows its unfinished parts. A datapack cannot add that to an entity of another mod; see [Developer Integration](Developer-Integration).
+
+A block item as the result is crafted like any other item; blueprints do not place blocks.
+
 ## File location and ID
 
 Place one definition in:
@@ -50,11 +62,23 @@ Field names are case-sensitive. An unknown field is an error, so a misspelt name
 | `entity` | no | Entity placed in the world and built stage by stage |
 | `placement` | no | `"ground"` or `"water"`; defaults to `"ground"` when `entity` is set |
 
-Without `entity` or `placement`, the blueprint directly crafts the result from the total materials.
+Without `entity`, the blueprint directly crafts the result from the total materials:
 
-Water placement requires `entity`. Ground placement with `"placement": "ground"` and no `entity` infers the entity from the result item, but naming it is safer and required when the names do not match.
+```json
+{
+  "formatVersion": 3,
+  "result": { "item": "minecraft:crossbow" },
+  "outline": "example:machine",
+  "stages": [
+    { "section": "stock", "materials": { "#minecraft:planks": 2, "minecraft:stick": 3 } },
+    { "section": "string", "materials": { "minecraft:string": 2, "minecraft:tripwire_hook": 1, "minecraft:iron_ingot": 1 } }
+  ]
+}
+```
 
-The current staged-construction runtime deploys entities. A deployed entity should implement `UnderConstruction`; otherwise it is placed already finished.
+Stage names of a crafted blueprint are only shown in its menu.
+
+`placement` needs `entity`; the entity is never guessed from the item. The entity must support construction, as described above.
 
 ## `stages`
 
@@ -89,7 +113,7 @@ Drawing quality scales the materials and hits of every stage. Values in the file
 }
 ```
 
-Once `minStages` stand, sneak-attack with the hammer to finish the build where it is. The entity receives the sum of `adds` from the stages that were built, through `UnderConstruction.applyBuiltData`: a ladder ended after `section_1` gets `Sections: 1`. `result.data` describes the fully built result.
+Only builds placed in the world can end early; on a crafted blueprint `minStages` and `adds` do nothing and are warned about. Once `minStages` stand, sneak-attack with the hammer to finish the build where it is. The entity receives the sum of `adds` from the stages that were built, through `UnderConstruction.applyBuiltData`: a ladder ended after `section_1` gets `Sections: 1`. `result.data` describes the fully built result.
 
 ## `starter`
 
@@ -128,6 +152,11 @@ Skipping blueprint example:machine from pack 'file/my_pack': stages[0].materials
 ```
 
 The blueprint then comes from the next pack below that has a valid file. If none has, the blueprint loaded before the reload is kept.
+
+When the server starts and after each `/reload`, Axiomata also checks what only a running world can tell:
+
+- a blueprint whose entity does not support construction is skipped, with an error naming the entity;
+- a blueprint with neither an outline nor a starter is kept, but a warning says players cannot obtain it.
 
 ## Old format
 

@@ -4,7 +4,8 @@
 - A matching outline must be under `data/<namespace>/blueprint_outlines/`.
 - The definition and outline IDs must match exactly.
 - All item, tag and entity IDs must be valid; the log names the field at fault.
-- Water placement must specify `result.entity`.
+- `placement` needs `result.entity`, and that entity must support construction.
+- A blueprint needs an outline or a starter; the log warns when it has neither.
 - `index.json` is ignored.
 
 Check the server log for `Skipping blueprint`, `Skipping outline` or `Failed to load`, then run `/reload`.
