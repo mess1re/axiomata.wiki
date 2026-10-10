@@ -90,7 +90,9 @@ Stage names of a crafted blueprint are only shown in its menu.
 | `hits` | no | Base hammer work. Omit it to derive work from the material count and the server config. |
 | `adds` | no | Integers added to `result.data` once this stage stands. |
 
-A material key is an item ID, or a tag ID with `#` in front. A tag accepts any item in it; screens show it as "any of" and cycle through its items. Counts must be at least `1`.
+A material key is an item ID, or a tag ID with `#` in front. A tag accepts any item in it; screens show the tag's name while its icon cycles through the accepted items. An unnamed tag is shown as `#namespace:path`. Counts must be at least `1`.
+
+Tag names use language keys of the form `tag.item.<namespace>.<path>`, with slashes in the path replaced by dots. For example, `#example:materials/timber` uses `tag.item.example.materials.timber`.
 
 Ending the build, or taking down a stage that was paid for but not finished, gives back the items that were taken for it. A stage that already stands gives a tag back as its `returns` item, or as the first item of the tag when `returns` does not name one:
 
@@ -100,7 +102,24 @@ Ending the build, or taking down a stage that was paid for but not finished, giv
 
 Within one stage each item pays for one material only. Materials named by an item are paid first, so `{ "minecraft:oak_log": 6, "#minecraft:logs": 4 }` needs ten logs, six of them oak.
 
-Drawing quality scales the materials and hits of every stage. Values in the file are for a plain build. See [Field Construction](Field-Construction) for the work formula.
+Drawing quality scales the base materials and hits listed in the file. Plain quality uses 115% of the materials and 100% of the work; starter builds use the listed values without quality multipliers. See [Field Construction](Field-Construction) for the work formula.
+
+## Quality cost exemptions
+
+Add fixed-count components to the item tag `axiomata:quality_cost_exempt`:
+
+```text
+data/axiomata/tags/items/quality_cost_exempt.json
+```
+
+```json
+{
+  "replace": false,
+  "values": ["example:wheel", "example:barrel"]
+}
+```
+
+Exempt materials keep the counts listed in the blueprint, regardless of drawing quality. Hammer work still uses the quality multiplier. If a blueprint material is a tag, all items in that non-empty tag must be exempt for its count to stay unchanged.
 
 ## Ending a build early
 

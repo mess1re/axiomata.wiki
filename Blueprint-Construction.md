@@ -20,9 +20,11 @@
 5. Hold the left mouse button and trace the black guide until the sheet is complete.
 6. Click the result frame to take the blueprint.
 
-Taking the result consumes one paper and one ink block and leaves an empty inkwell. Left-click a filled paper or ink frame to return that item before drawing begins. Once ink is on the sheet, the selected blueprint and both inputs remain locked until the sheet is completed or ruined.
+Taking the result consumes one paper and one ink block and leaves an empty inkwell. Left-click a filled paper or ink frame to return that item. Once drawing begins, the blueprint selection remains locked until the sheet is removed, completed or ruined.
 
 The sheet is accepted at 98.75% coverage. Drawing away from the guide uses the mistake budget; exceeding it destroys the paper. A completed blueprint records its author and drawing quality.
+
+Closing the table leaves its paper, ink and drawing in place. Reopen the same table to continue. Ruining or removing the paper clears the drawing; a new sheet starts blank.
 
 ## Drawing quality
 
@@ -36,6 +38,8 @@ Quality changes field-construction material and work costs.
 | Sloppy | over 70% | 160% | 180% |
 
 Rounding is applied per material total across all stages. Builds started from a starter item have no quality and cost exactly what the blueprint lists. Server minimum and maximum stage-hit settings still apply.
+
+Items in `axiomata:quality_cost_exempt` keep their listed material counts at every quality. The work multiplier still applies. See [Blueprint Data](Blueprint-Data#quality-cost-exemptions) to extend the tag.
 
 ## Use a blueprint
 
