@@ -1,7 +1,5 @@
 `tools/blockbench/axiomata_sections.js` assigns model cubes to construction sections.
 
-> The developer API is being reworked. The Blockbench plugin will export the section file itself, and Axiomata will provide a ready construction component and renderers for GeckoLib and Java entity models. The path below works today, but needs your own exporter and renderer.
-
 ## Install
 
 1. Open **File → Plugins** in Blockbench.
