@@ -4,6 +4,8 @@
 
 # Axiomata
 
-Axiomata provides the foundation for complex objects that players build and interact with directly in the world, beyond the usual item, block and single-hitbox entity systems.
+Axiomata provides blueprint drawing, staged construction, model-based collision, ballistics and loading sequences for other mods.
 
-Its blueprint system covers drawing quality and staged construction. Its model-based geometry is used for collision, interaction, moving surfaces, climbing and pathfinding. Content, models and gameplay rules remain in the mods that use the library.
+The geometry supports interaction, moving surfaces, climbing and pathfinding. Content, models and gameplay rules remain in the mods that use the library.
+
+See [Ballistics](Ballistics) for flight and impact mechanics, and [Physics Profiles](Physics-Profiles) for projectile and material settings.
