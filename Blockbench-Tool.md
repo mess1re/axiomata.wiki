@@ -12,4 +12,6 @@ Open the **Build Sections** panel in Edit mode. Create the sections used by the 
 
 The plugin stores `axiomata_sections` on the model and `axiomata_section` on assigned cubes. Marker colors are only a visual aid and can be disabled.
 
-The plugin does not export runtime JSON. An integrating mod's exporter must read those properties and write the construction markup file described in [Developer Integration](Developer-Integration#construction-markup).
+With no cubes selected, the selected group is assigned instead: a bone without cubes, such as a rope anchor, then stands once its section is built.
+
+`tools/construction_markup.py` reads those properties and writes the construction markup file described in [Developer Integration](Developer-Integration#construction-markup).

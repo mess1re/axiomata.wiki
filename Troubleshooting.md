@@ -2,10 +2,10 @@
 
 - The definition must be under `data/<namespace>/blueprints/`.
 - An outline must be under `data/<namespace>/blueprint_outlines/`.
-- The outline ID must match the definition's `outline` field, or the blueprint ID if that field is omitted. Starter-only blueprints do not appear at the drawing table.
+- The outline ID must match the definition's `outline` field, or the blueprint ID if that field is omitted.
 - All item, tag and entity IDs must be valid; the log names the field at fault.
 - `placement` needs `result.entity`, and that entity must support construction.
-- A blueprint needs an outline or a starter; the log warns when it has neither.
+- A blueprint needs an outline; the log warns when it has none.
 - `index.json` is ignored.
 
 Check the server log for `Skipping blueprint`, `Skipping outline` or `Failed to load`, then run `/reload`.
@@ -41,7 +41,7 @@ The pen travelled too far away from the guide. Insert another sheet and trace mo
 
 ## Stage costs do not match the definition
 
-Drawing quality changes field-construction material totals; check the [quality multipliers](Blueprint-Construction#drawing-quality). Starter builds use each stage's `materials` without these multipliers. For old-format files only, check that `construction` stage allocations add up to each `key` count.
+Drawing quality changes field-construction material totals; check the [quality multipliers](Blueprint-Construction#drawing-quality). For old-format files only, check that `construction` stage allocations add up to each `key` count.
 
 ## Config changes affect the wrong world
 

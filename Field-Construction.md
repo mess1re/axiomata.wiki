@@ -45,10 +45,8 @@ Sneak-right-click with the construction hammer.
 
 Completed results are no longer handled by Axiomata's construction interaction. Maintenance or dismantling of finished content belongs to the consuming mod.
 
-## Ending a build early
+## Working on a tall build
 
-When a blueprint sets `minStages`, sneak-attack the unfinished result with the construction hammer once that many stages stand. The build ends where it is and the result is finished with only the stages built. Each hammer hit reports whether the build can already end there. See [Blueprint Data](Blueprint-Data#ending-a-build-early).
+A blow counts only when it lands on the section being built, so the builder has to reach it. The sections that already stand are solid and their ladders can be climbed: a tall build is raised from its own lower floors, or from scaffolding, as a real one was.
 
-## Starter items
-
-A blueprint with a `starter` can be opened without a drawn blueprint: hold the starter item in the off hand and the hammer in the main hand. The build begins with the stages the item already represents, and the item is consumed when construction starts.
+Only a player holding a construction hammer sees the sections still to come and the stage sign; others see what stands.

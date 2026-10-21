@@ -40,16 +40,36 @@ public BuildProgress buildProgress() {
 }
 ```
 
-Save and load `BuildProgress` with the entity NBT. Override these hooks only where needed:
+Save and load `BuildProgress` with the entity NBT. Axiomata sends the progress to every player who sees the entity, so `isFullyBuilt()` and `constructionStatus()` answer on the client as well; the entity needs no synchronized fields of its own. Override these hooks only where needed:
 
 | Hook | Purpose |
 | --- | --- |
 | `orientForPlacement(yaw)` | Apply the same authored orientation to preview and result |
 | `onDeployed(yaw)` | Initialize the placed result |
-| `onBuildProgressChanged()` | Synchronize render or gameplay state |
-| `acceptsBlowOnStage(player, section)` | Validate which model section was hit |
+| `onBuildProgressChanged()` | React to a stage built or taken down on the server |
+| `acceptsBlowOnStage(player, section)` | Which blows count; by default the aim must land on the section in the markup |
+| `acceptsSupport(pos, state)` | Which sturdy blocks may carry the result while it is built on the ground |
+| `constructionModel()` | Markup ID when it differs from the entity type ID |
 
-While `isFullyBuilt()` is false, the consuming entity should block its finished gameplay and render only completed/current construction sections.
+While `isFullyBuilt()` is false, the entity blocks its finished gameplay, such as riding, firing and animation. What already stands takes part in the world through `ConstructionGeometry`:
+
+```java
+@Override
+public List<CollisionGroup> solidCollisionGroups() {
+    return isFullyBuilt() ? CollidableStructure.super.solidCollisionGroups() : ConstructionGeometry.builtGroups(this);
+}
+
+@Override
+public List<ClimbableGroup> climbableGroups() {
+    return ConstructionGeometry.builtClimbables(this, CollidableStructure.super.climbableGroups());
+}
+```
+
+Builders then walk on the built sections and climb the built ladders while the rest rises. `ConstructionGeometry.isBoneBuilt(this, bone)` tells whether a bone stands, e.g. to draw a rope only once both its ends are built.
+
+### Rendering
+
+A GeckoLib entity renderer extends `ConstructionGeoRenderer` instead of `GeoEntityRenderer`. While the result is unfinished it draws the built cubes, the section being worked on pulsing, and the sections still to come as a pale plan with a sign over the build. The plan and the sign are shown only to a player holding a construction hammer nearby; others see what stands. Axiomata compiles against GeckoLib but does not ship or require it.
 
 ## Construction markup
 
@@ -82,7 +102,13 @@ data/<namespace>/construction/<model>.json
 
 Section names must match the blueprint stages. Read the markup through `BlueprintConstructionVisuals.sections` and `bounds`.
 
-The [Blockbench Tool](Blockbench-Tool) stores the section assignments in the model. Writing this file from the model remains the integrating mod's responsibility.
+The [Blockbench Tool](Blockbench-Tool) stores the section assignments in the model, and `tools/construction_markup.py` writes this file from it:
+
+```text
+python tools/construction_markup.py cart.bbmodel src/main/resources/data/example/construction/cart.json --model example:geo/cart.geo.json
+```
+
+A bone without cubes, such as a rope anchor, can be assigned to a section in the plugin; the markup then lists it with no cubes.
 
 ## Public blueprint API
 

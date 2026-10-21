@@ -37,7 +37,7 @@ Quality changes field-construction material and work costs.
 | Hasty | up to 70% | 135% | 145% |
 | Sloppy | over 70% | 160% | 180% |
 
-Rounding is applied per material total across all stages. Builds started from a starter item have no quality and cost exactly what the blueprint lists. Server minimum and maximum stage-hit settings still apply.
+Rounding is applied per material total across all stages. Server minimum and maximum stage-hit settings still apply.
 
 Items in `axiomata:quality_cost_exempt` keep their listed material counts at every quality. The work multiplier still applies. See [Blueprint Data](Blueprint-Data#quality-cost-exemptions) to extend the tag.
 
