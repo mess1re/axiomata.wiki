@@ -102,11 +102,7 @@ data/<namespace>/construction/<model>.json
 
 Section names must match the blueprint stages. Read the markup through `BlueprintConstructionVisuals.sections` and `bounds`.
 
-The [Blockbench Tool](Blockbench-Tool) stores the section assignments in the model, and `tools/construction_markup.py` writes this file from it:
-
-```text
-python tools/construction_markup.py cart.bbmodel src/main/resources/data/example/construction/cart.json --model example:geo/cart.geo.json
-```
+The [Blockbench Tool](Blockbench-Tool) assigns the sections in the model and exports this file with **File → Export → Construction Markup**, next to the geo file.
 
 A bone without cubes, such as a rope anchor, can be assigned to a section in the plugin; the markup then lists it with no cubes.
 
