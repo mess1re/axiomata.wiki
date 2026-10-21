@@ -42,9 +42,10 @@ public BuildProgress buildProgress() {
 
 Axiomata keeps the rest: it saves the progress with the entity, sends it to every player who sees the entity, so `isFullyBuilt()` and `constructionStatus()` answer on the client too, and while the result is unfinished it:
 
-- lets nobody ride it and ignores every interaction but the construction hammer;
+- lets nobody ride it, sets its riders down when a finished result is taken apart, and ignores every interaction but the construction hammer;
 - keeps it where it was placed, with no velocity building up;
-- makes its built sections solid and its built ladders climbable, whatever its finished geometry is;
+- makes its built sections solid and its built ladders climbable, whatever its finished geometry is, when it is a `CollidableStructure`;
+- counts a hammer blow only when it lands on the section being built, placing the markup by the entity's position and yaw when it has no collision geometry;
 - leaves debris when it is destroyed (`RemovalReason.KILLED`): a quarter of what the built stages took and half of what was paid for the stage under way.
 
 The entity only blocks what is its own finished gameplay, such as firing or animation. Override these hooks where needed:
@@ -63,7 +64,7 @@ The entity only blocks what is its own finished gameplay, such as firing or anim
 
 ### Rendering
 
-A GeckoLib entity renderer extends `ConstructionGeoRenderer` instead of `GeoEntityRenderer`. While the result is unfinished it draws the built cubes, the section being worked on pulsing, and the sections still to come as a pale plan with a sign over the build. The plan and the sign are shown only to a player holding a construction hammer nearby; others see what stands. Axiomata compiles against GeckoLib but does not ship or require it.
+A GeckoLib entity renderer extends `ConstructionGeoRenderer` instead of `GeoEntityRenderer`. While the result is unfinished it draws the built cubes, the section being worked on pulsing, and the sections still to come as a pale plan with a sign over the build. The plan and the sign are shown only to a player holding a construction hammer nearby; others see what stands. Override `stageSignHeight` when the model stands above its hitbox. Axiomata compiles against GeckoLib but does not ship or require it.
 
 ## Construction markup
 
