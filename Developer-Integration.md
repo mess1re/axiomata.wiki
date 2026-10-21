@@ -40,32 +40,26 @@ public BuildProgress buildProgress() {
 }
 ```
 
-Save and load `BuildProgress` with the entity NBT. Axiomata sends the progress to every player who sees the entity, so `isFullyBuilt()` and `constructionStatus()` answer on the client as well; the entity needs no synchronized fields of its own. Override these hooks only where needed:
+Axiomata keeps the rest: it saves the progress with the entity, sends it to every player who sees the entity, so `isFullyBuilt()` and `constructionStatus()` answer on the client too, and while the result is unfinished it:
+
+- lets nobody ride it and ignores every interaction but the construction hammer;
+- keeps it where it was placed, with no velocity building up;
+- makes its built sections solid and its built ladders climbable, whatever its finished geometry is;
+- leaves debris when it is destroyed (`RemovalReason.KILLED`): a quarter of what the built stages took and half of what was paid for the stage under way.
+
+The entity only blocks what is its own finished gameplay, such as firing or animation. Override these hooks where needed:
 
 | Hook | Purpose |
 | --- | --- |
 | `orientForPlacement(yaw)` | Apply the same authored orientation to preview and result |
 | `onDeployed(yaw)` | Initialize the placed result |
 | `onBuildProgressChanged()` | React to a stage built or taken down on the server |
+| `mayWork(player)` | Who may build or take apart the result, e.g. only its owner's side |
 | `acceptsBlowOnStage(player, section)` | Which blows count; by default the aim must land on the section in the markup |
 | `acceptsSupport(pos, state)` | Which sturdy blocks may carry the result while it is built on the ground |
 | `constructionModel()` | Markup ID when it differs from the entity type ID |
 
-While `isFullyBuilt()` is false, the entity blocks its finished gameplay, such as riding, firing and animation. What already stands takes part in the world through `ConstructionGeometry`:
-
-```java
-@Override
-public List<CollisionGroup> solidCollisionGroups() {
-    return isFullyBuilt() ? CollidableStructure.super.solidCollisionGroups() : ConstructionGeometry.builtGroups(this);
-}
-
-@Override
-public List<ClimbableGroup> climbableGroups() {
-    return ConstructionGeometry.builtClimbables(this, CollidableStructure.super.climbableGroups());
-}
-```
-
-Builders then walk on the built sections and climb the built ladders while the rest rises. `ConstructionGeometry.isBoneBuilt(this, bone)` tells whether a bone stands, e.g. to draw a rope only once both its ends are built.
+`ConstructionGeometry.isBoneBuilt(this, bone)` tells whether a bone stands, e.g. to draw a rope only once both its ends are built.
 
 ### Rendering
 
