@@ -22,7 +22,7 @@
 
 Taking the result consumes one paper and one ink block and leaves an empty inkwell. Left-click a filled paper or ink frame to return that item. Once drawing begins, the blueprint selection remains locked until the sheet is removed, completed or ruined.
 
-The sheet is accepted at 98.75% coverage. Drawing away from the guide uses the mistake budget; exceeding it destroys the paper. A completed blueprint records its author and drawing quality.
+The sheet is accepted at 99.75% coverage. Small gaps left between strokes fill in when the pen is lifted, and from 90% coverage the parts still to ink pulse on the sheet. Drawing away from the guide uses the mistake budget; exceeding it destroys the paper. A completed blueprint records its author and drawing quality.
 
 Closing the table leaves its paper, ink and drawing in place. Reopen the same table to continue. Ruining or removing the paper clears the drawing; a new sheet starts blank.
 
