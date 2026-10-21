@@ -109,9 +109,11 @@ A bone without cubes, such as a rope anchor, can be assigned to a section in the
 | `BlueprintPermissions` | Run recipe-use permission checks |
 | `ConstructionDeployer` | Place a blueprint result programmatically |
 | `ConstructionWork` | Apply or undo one unit of work from any `Container` |
+| `BuildProgress` | A result's stage, hits and `workDone()`, the share of the hammer work done |
+| `MaterialAllocation` | Check and take several materials from one inventory, as stages pay for themselves |
 | `BlueprintConstructionVisuals` | Read construction markup and translated stage names |
 
-`axiomata:construction_hammers` controls which main-hand items can open a blueprint. Field-construction interaction currently uses Axiomata's construction hammer item; adding an unrelated item to the tag alone does not implement hammer strikes.
+`axiomata:construction_hammers` controls which main-hand items open a blueprint and strike a build. Any item in the tag builds; nothing else needs to be implemented for it.
 
 ## Events
 
