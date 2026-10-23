@@ -129,6 +129,7 @@ Events use Architectury's loader-neutral event API.
 | `BlueprintEvents.CREATED` | After a traced blueprint is taken | no |
 | `BlueprintEvents.RECIPE_CHECK` | Before a blueprint is used | yes, `deny()` |
 | `BlueprintEvents.USED` | After direct crafting or successful placement | no |
+| `BlueprintEvents.BUILT` | After the blow that finishes a build | no |
 
 ```java
 BlueprintEvents.RECIPE_CHECK.register(event -> {
@@ -138,6 +139,6 @@ BlueprintEvents.RECIPE_CHECK.register(event -> {
 });
 ```
 
-`USED` reports successful blueprint use, not completion of later construction stages.
+`USED` reports successful blueprint use, not completion of later construction stages. `BUILT` reports that completion: the finished result, its blueprint id and the worker who struck the last blow, which is null when the caller of `ConstructionWork.strike` does not name one.
 
 `BlueprintUsedEvent.placed()` returns the entity placed by field construction. It is `null` for a result given to the player's inventory. Use it when an integration needs the new construction site, for example to assign its owner.
