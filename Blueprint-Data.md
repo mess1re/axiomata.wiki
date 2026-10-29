@@ -48,6 +48,7 @@ Each stage lists its own materials. The blueprint's total cost is the sum of its
 | `stages` | yes | Construction stages in building order; at least one. |
 | `outline` | no | Outline ID used at the drawing table. Defaults to the blueprint's own ID. |
 | `returns` | no | `{ "#<tag>": "<item>" }`: the item a tag material is given back as. See [`stages`](#stages). |
+| `aliases` | no | `["<id>", ...]`: IDs this blueprint had before it was renamed. Blueprint items, drawing tables and unfinished builds saved with one of them read as this blueprint. |
 
 Field names are case-sensitive. An unknown field is an error, so a misspelt name is reported instead of being ignored.
 
@@ -133,6 +134,8 @@ For example, a frame that accepts any planks and takes longer:
 ```json
 { "section": "frame", "hits": 20, "materials": { "#minecraft:planks": 12 } }
 ```
+
+To rename a blueprint, move its file and list the old ID in `aliases`, e.g. `"aliases": ["example:wagon"]` in `example:cart`, so that blueprints already drawn and builds already started keep working. Stage names follow the new ID: `stage.example.cart.<section>`.
 
 A different file name adds a new blueprint instead of replacing one. It is drawn at the drawing table, which needs an outline. `outline` can borrow an existing one, e.g. `"outline": "example:machine"`; a drawing of your own is described in [Drawing Outlines](Drawing-Outlines).
 

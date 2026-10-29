@@ -32,7 +32,7 @@ Call `StructureMotionSystem.tickStructure(this)` once per structure tick when mo
 
 Vanilla `WalkNodeEvaluator` integration is supplied by Axiomata. A mod with a custom path evaluator must call `StructurePathfindingSystem.blocked(mob, x, y, z)` from its own node test.
 
-Use `StructureTerrainCollision.clampMovement` before moving a structure through terrain. `canOccupy` checks a proposed root transform, while `unstick` is intended for structures already intersecting newly placed or loaded blocks. The caller decides which authored groups should be excluded, such as wheels or animated parts that are not part of the rigid footprint.
+Use `StructureTerrainCollision.clampMovement` before moving a structure through terrain. `canOccupy` checks a proposed root transform, while `unstick` is intended for structures already intersecting newly placed or loaded blocks. `clampMotionAt` sweeps a move from a proposed root transform without moving the entity, with the structures resting on it, for planning a route on the server with the same geometry the structure will move with. The caller decides which authored groups should be excluded, such as wheels or animated parts that are not part of the rigid footprint.
 
 ## Authored geometry
 

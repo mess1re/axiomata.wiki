@@ -107,7 +107,7 @@ A bone without cubes, such as a rope anchor, can be assigned to a section in the
 
 | API | Use |
 | --- | --- |
-| `BlueprintDefinitions` | Read the synchronized definition catalog |
+| `BlueprintDefinitions` | Read the synchronized definition catalog; `canonicalId` gives the current id for one saved before a blueprint was renamed |
 | `BlueprintStacks` | Identify or create blueprint/result stacks |
 | `BlueprintPermissions` | Run recipe-use permission checks |
 | `ConstructionDeployer` | Place a blueprint result programmatically, on a block or on a structure's deck |
@@ -130,6 +130,9 @@ Events use Architectury's loader-neutral event API.
 | `BlueprintEvents.RECIPE_CHECK` | Before a blueprint is used | yes, `deny()` |
 | `BlueprintEvents.USED` | After direct crafting or successful placement | no |
 | `BlueprintEvents.BUILT` | After the blow that finishes a build | no |
+| `BlueprintEvents.WORK` | Before each hammer blow's work is applied | no; `multiplyWork(...)` changes it |
+| `BlueprintEvents.STAGE_BUILT` | After the blow that finishes a stage | no |
+| `BlueprintEvents.PLACEMENT_CHECK` | Before a build is placed in the world, at its final pose | yes, `deny()` |
 
 ```java
 BlueprintEvents.RECIPE_CHECK.register(event -> {
@@ -140,5 +143,11 @@ BlueprintEvents.RECIPE_CHECK.register(event -> {
 ```
 
 `USED` reports successful blueprint use, not completion of later construction stages. `BUILT` reports that completion: the finished result, its blueprint id and the worker who struck the last blow, which is null when the caller of `ConstructionWork.strike` does not name one.
+
+`WORK` quotes the work of one blow on the server, one unit by default. `multiplyWork` makes building faster or slower, for a skilled worker or a bad tool, without changing what a stage costs; the multiplier must be finite and positive. Fractional progress is saved, and work stops at the stage boundary, so surplus never builds the next stage before its materials are paid.
+
+`STAGE_BUILT` names the result, its blueprint, the worker, the zero-based stage and `finished` for the last one. The furthest stage ever built is saved, even after the build is taken apart, so `firstCompletion` is false when a dismantled stage is rebuilt. An integration that rewards progress should check it, or players could farm the reward by taking a stage apart and building it again.
+
+`PLACEMENT_CHECK` sees the result at its final pose, after support offsets, before the entity is added and before the blueprint is used up, so a denial costs nothing. `ConstructionDeployer.deploy` has an overload taking the worker who places the build; player placement always passes the player.
 
 `BlueprintUsedEvent.placed()` returns the entity placed by field construction. It is `null` for a result given to the player's inventory. Use it when an integration needs the new construction site, for example to assign its owner.
