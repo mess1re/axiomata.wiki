@@ -62,7 +62,7 @@ The entity only blocks what is its own finished gameplay, such as firing or anim
 
 `ConstructionGeometry.isBoneBuilt(this, bone)` tells whether a bone stands, e.g. to draw a rope only once both its ends are built.
 
-A build can be placed on the deck of a finished structure such as a ship; the structure then carries it, through construction and reloads. A result that stands on something other than its solid geometry, e.g. the wheel box of a machine whose mechanism is raised, returns that footing from `CollidableStructure.supportContactGroups()`: it is used to place and carry the result, never as an obstacle.
+A build can be placed on the solid surface of another finished machine or structure using Axiomata collision geometry; the support then carries it, through construction and reloads. A result that stands on something other than its solid geometry, e.g. the wheel box of a machine whose mechanism is raised, returns that footing from `CollidableStructure.supportContactGroups()`: it is used to place and carry the result, never as an obstacle.
 
 ### Rendering
 
@@ -110,7 +110,7 @@ A bone without cubes, such as a rope anchor, can be assigned to a section in the
 | `BlueprintDefinitions` | Read the synchronized definition catalog; `canonicalId` gives the current id for one saved before a blueprint was renamed |
 | `BlueprintStacks` | Identify or create blueprint/result stacks |
 | `BlueprintPermissions` | Run recipe-use permission checks |
-| `ConstructionDeployer` | Place a blueprint result programmatically, on a block or on a structure's deck |
+| `ConstructionDeployer` | Place a blueprint result programmatically, on a block or on another structure's solid geometry |
 | `ConstructionTarget` | Find what a player aims a placement at: the nearest block or the surface of a finished structure. Pick it again on the server |
 | `ConstructionWork` | Apply or undo one unit of work from any `Container` |
 | `BuildProgress` | A result's stage, hits and `workDone()`, the share of the hammer work done |
