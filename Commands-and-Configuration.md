@@ -25,6 +25,8 @@ The per-world file is:
 world/serverconfig/axiomata-server.toml
 ```
 
+Recent NeoForge builds can create the server defaults in the game's `config/` directory; an existing per-world file takes priority. Fabric uses Forge Config API Port for the same configuration and synchronization. Check both locations before creating a second copy.
+
 Section: `[construction]`
 
 | Key | Default | Range | Meaning |

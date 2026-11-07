@@ -20,6 +20,20 @@ A blunt strike uses a contact footprint and kinetic energy, calculated as `0.5 Ã
 
 The spread does not jump across air gaps or apply the same damage to every block in a square. Increasing it distributes the available energy over a wider area; it does not add energy. This is a contact-damage model, not a simulation of structural stress throughout a wall.
 
+## Direct damage and protection
+
+The launcher supplies direct-hit HP and a reference speed. A projectile profile can override these with `directHit.damage` and `directHit.referenceSpeed`. Direct damage scales with the square of the impact-to-reference speed ratio. Penetration and block destruction use physical energy separately, so changing direct HP damage does not make a wall easier to penetrate.
+
+Living targets use body and armour impact approximations. Authored armour profiles describe effective material, area and thickness; otherwise fallback settings are used. Structures implementing `StructuralImpactTarget` supply their physical material, volume and mass instead of being treated as creatures.
+
+A receiving structure can separately scale HP loss by damage category through `StructureDamage`. A bolt, fragment and explosion can therefore have different effects on the same machine without changing its penetration material.
+
+## Secondary fragments
+
+Impacts can release fragments from the projectile and struck material. Explosive projectiles can also fragment a configured portion of their casing. Fragment mass and kinetic energy come from a bounded budget; the same energy is not spent again for every fragment.
+
+Fragments travel through the world and check cover and targets along their paths. Their damage depends on the remaining energy and target resistance. This replaces the former solid-impact shock radius; solid shot can release fragments without an explosive charge.
+
 ## Cracks and debris
 
 Block damage accumulates at each position and uses the vanilla break-stage overlay. It is saved with the world and does not heal over time. Removing the block or changing its state clears its damage.
@@ -28,6 +42,6 @@ Destroyed blocks may produce flying debris. Limiting debris does not change bloc
 
 ## Profiles
 
-[Physics Profiles](Physics-Profiles) describes projectile and material fields and their units. Profile locations and IDs belong to the consuming mod; installing Axiomata does not move them into the `axiomata` namespace.
+[Physics Profiles](Physics-Profiles) describes projectile and material fields and their units. Projectile and block-material profile locations and IDs belong to the consuming mod; installing Axiomata does not move them into the `axiomata` namespace. Shared armour, structure damage and impact rules have their own catalogs documented on that page.
 
 For Siegeworks ammunition, terrain settings and datapack paths, see its [Ballistics](https://github.com/mess1re/siegeworks/wiki/Ballistics) and [Data Pack Reference](https://github.com/mess1re/siegeworks/wiki/Data-Pack-Reference).

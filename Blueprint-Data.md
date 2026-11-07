@@ -76,7 +76,7 @@ Without `entity`, the blueprint directly crafts the result from the total materi
 }
 ```
 
-Stage names of a crafted blueprint are only shown in its menu.
+An item-result blueprint can be used from either hand without a construction hammer. Its quality-adjusted material total is taken from the inventory on successful assembly. The held blueprint is reserved and cannot be consumed as a material; the blueprint itself is consumed after assembly, except in creative mode. Stage names do not require model construction markup for an item result.
 
 `placement` needs `entity`; the entity is never guessed from the item. The entity must support construction, as described above.
 
@@ -109,6 +109,8 @@ Add fixed-count components to the item tag `axiomata:quality_cost_exempt`:
 ```text
 data/axiomata/tags/items/quality_cost_exempt.json
 ```
+
+On Minecraft 1.21.1 use `tags/item/` instead of `tags/items/`, on either loader.
 
 ```json
 {

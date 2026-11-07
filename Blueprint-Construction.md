@@ -43,14 +43,9 @@ Items in `axiomata:quality_cost_exempt` keep their listed material counts at eve
 
 ## Use a blueprint
 
-1. Put the blueprint in the off hand.
-2. Put the construction hammer in the main hand.
-3. Use either item to open the blueprint screen.
+**Item assembly:** hold the blueprint in either hand and use it to open the assembly screen. A construction hammer is not required. The screen shows its result and the material costs for the drawing's quality. Keep the materials in your inventory and confirm assembly to receive the item. The blueprint being used cannot also pay for a material requirement.
 
-The screen lists the base materials and result.
-
-- A direct blueprint consumes its listed materials immediately and gives the result.
-- A field blueprint shows a placement preview. Look at a valid location, then select **Start Construction**.
+**Field construction:** put the blueprint in the off hand and a construction hammer in the main hand. Use either item to open the blueprint screen, look at a valid location in the placement preview, then select **Start Construction**. The placed result is built with hammer blows as described below.
 
 The blueprint is consumed when use succeeds, except in creative mode.
 

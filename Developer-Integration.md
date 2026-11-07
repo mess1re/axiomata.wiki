@@ -15,6 +15,18 @@ dependencies {
 
 Declare both `axiomata` and Architectury API in the loader metadata.
 
+On Fabric also declare Fabric API and Forge Config API Port. Match the Minecraft version and loader of your development and released Axiomata dependency.
+
+## Ballistics integration
+
+`BallisticProjectile` uses a `ProjectilePhysicsProfile` selected by `setPhysicsProfile(id)`. At launch, set direct-hit HP with `setBaseDamage(damage)` and the reference speed in m/s with `setReferenceSpeed(speed)`. Projectile `directHit` settings can override the launch defaults. The damage scales with the squared impact-to-reference speed ratio; physical penetration and fragmentation use their own energy budgets.
+
+For a structure to use physical material and mass instead of the creature fallback, implement `StructuralImpactTarget`: supply `impactMaterial(worldContact)` and `impactSolidVolumeM3()`. Its default mass is volume times density; override `impactMassKg(worldContact)` if the object needs another mass estimate.
+
+Apply `StructureDamage.amount(this, source, incoming)` exactly once in the receiving entity's damage handler, after access checks and before applying HP damage. The catalog normally selects the profile by entity type. Implement `StructureDamageTarget.structureDamageProfileId()` when variants need different receiving-side coefficients. Avoid multiplying the same category again in projectile code.
+
+Projectile and block-material catalogs remain the consuming mod's responsibility. Axiomata registers shared `structure_damage`, `armor_impacts` and `impact_rules` catalogs during initialization. See [Physics Profiles](Physics-Profiles) for paths, coefficients and migration from the removed `entity` and `shock` fields.
+
 ## Add a drawable blueprint
 
 A complete drawable blueprint needs:
