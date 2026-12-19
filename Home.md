@@ -12,7 +12,7 @@ See [Ballistics](Ballistics) for flight and impact mechanics, and [Physics Profi
 
 ## What's new in beta.11
 
-[Development build](https://github.com/mess1re/axiomata/tree/491a21daa1b40d3910a45346b975e02290d279c5) · [Changelog](https://github.com/mess1re/axiomata/blob/491a21daa1b40d3910a45346b975e02290d279c5/CHANGELOG.md)
+[GitHub release](https://github.com/mess1re/axiomata/releases/tag/0.1.0-beta.11) · [Changelog](https://github.com/mess1re/axiomata/blob/0.1.0-beta.11/CHANGELOG.md)
 
 - [Draw directly on the table with Diegesis](Blueprint-Construction#drawing-with-diegesis).
 - [Disable selected blueprints](Commands-and-Configuration#disabling-blueprints) or [hide structural cracks](Commands-and-Configuration#structural-cracks).
