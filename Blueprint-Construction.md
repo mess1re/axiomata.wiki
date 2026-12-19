@@ -7,9 +7,9 @@ In the standard menu, choose a plan on the left. The right panel lists what you 
 3. Click the result slot to collect the blueprint. Take the empty inkwell from the ink slot.
 
 <details>
-<summary>Table layout in beta.10</summary>
+<summary>Drawing table layout</summary>
 
-![Drawing table interface](images/drawing-table.png)
+![Drawing table layout with numbered slots and progress bars](images/drawing-table.png?v=b0792bdd0f6a)
 
 | Marker | Area |
 | ---: | --- |
