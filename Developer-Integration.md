@@ -11,13 +11,24 @@ dependencies {
 }
 ```
 
-`minecraftVersion` and `loader` select the matching build; `axiomataVersion` is the release tag. ForgeGradle projects should pass the coordinate through `fg.deobf(...)`.
+`minecraftVersion` and `loader` select the matching build. Set `axiomataVersion` to a release tag or commit hash. ForgeGradle projects should pass the coordinate through `fg.deobf(...)`.
 
 Declare both `axiomata` and Architectury API in the loader metadata.
 
 On Fabric also declare Fabric API and Forge Config API Port. Match the Minecraft version and loader of your development and released Axiomata dependency.
 
+## Updating from beta.10
+
+These changes apply to the [beta.11 development build](https://github.com/mess1re/axiomata/tree/491a21daa1b40d3910a45346b975e02290d279c5). For that revision, use `491a21daa1b40d3910a45346b975e02290d279c5` as the JitPack version. Keep the mod version in loader metadata separate from the Git revision.
+
+- Remove your `ParticleSet`, provider registration and `ImpactResolver.Environment.particles()`. Axiomata registers the [particle types and sprites](#shot-and-impact-effects) on all loaders.
+- Replace `MuzzleProfile` with a visual scale and a viewing range in blocks. The client chooses the particle count.
+- Move the manual loading sequence out of `LoadingController.Host` and into the weapon or machine. At the end of a stage, call `requirement.tryConsume(player, hand)` once. It checks the held item, applies the cost or tool wear and returns whether the stage can advance. Creative players still need the right item. For inventory-based crews, use `AutomatedLoadingSession`.
+- If you provide a profile loader, use `MaterialProfileLoader` to support [named materials](Physics-Profiles#impact-materials). The raw codec expects expanded objects.
+
 ## Ballistics integration
+
+A `BallisticProjectile` subclass supplies `profileCatalog()` and `impacts()`. Share one `ImpactResolver` across shots with the same block materials, fracture settings, protection and debris rules.
 
 `BallisticProjectile` uses a `ProjectilePhysicsProfile` selected by `setPhysicsProfile(id)`. At launch, set direct-hit HP with `setBaseDamage(damage)` and the reference speed in m/s with `setReferenceSpeed(speed)`. Projectile `directHit` settings can override the launch defaults. The damage scales with the squared impact-to-reference speed ratio; physical penetration and fragmentation use their own energy budgets.
 
@@ -25,7 +36,57 @@ For a structure to use physical material and mass instead of the creature fallba
 
 Apply `StructureDamage.amount(this, source, incoming)` exactly once in the receiving entity's damage handler, after access checks and before applying HP damage. The catalog normally selects the profile by entity type. Implement `StructureDamageTarget.structureDamageProfileId()` when variants need different receiving-side coefficients. Avoid multiplying the same category again in projectile code.
 
-Projectile and block-material catalogs remain the consuming mod's responsibility. Axiomata registers shared `structure_damage`, `armor_impacts` and `impact_rules` catalogs during initialization. See [Physics Profiles](Physics-Profiles) for paths, coefficients and migration from the removed `entity` and `shock` fields.
+Projectile and block-material catalogs remain the consuming mod's responsibility. Axiomata loads the shared materials, entity assignments, structure damage, armour and impact rules. See [Physics Profiles](Physics-Profiles) for paths, coefficients and migration from the removed `entity` and `shock` fields.
+
+### Deflection and part hits
+
+Deflection is opt-in. Override `canDeflect()` and `deflection(material, normal)` for entity hits. Return `Vec3.ZERO` to resolve a normal hit. For block hits, call `redirectAt(hit, outgoing)` and skip the ordinary impact only when it returns `true`. Axiomata handles the remaining movement in the tick.
+
+`ProjectilePhysics.ricochet(movement, normal, grazing, slide, rebound)` takes movement in blocks per tick and an outward unit normal. `grazing` limits the inward fraction of the incoming speed. `slide` and `rebound` scale the tangential and reflected normal components respectively.
+
+When an `EntityHitResult` is a `ProjectileSweep.PartHit`, read `part.face.group()`, `part.face.normal()` and `part.material` from that hit. Repeating the raycast without the projectile's padding can miss a part that the projectile touched. Handle ordinary entity hits too.
+
+### Block protection
+
+Register a rule once during common initialization. This example prevents impacts from breaking chests.
+
+```java
+import me.mss1r.axiomata.ballistics.api.BlockDamagePolicy;
+import net.minecraft.world.level.block.Blocks;
+
+// In your initializer
+BlockDamagePolicy.register(hit -> hit.state().is(Blocks.CHEST)
+        ? BlockDamagePolicy.Decision.DENY
+        : BlockDamagePolicy.Decision.DEFAULT);
+```
+
+`DEFAULT` keeps the configured policy. `DENY` wins over every `ALLOW`. An explicit `ALLOW` skips the hand-break check, but cannot override `NEVER` or a placement veto. One hit can query the same block more than once. Keep the rule free of side effects.
+
+For claim checks, use `hit.level()`, `hit.pos()` and `hit.player()`. The player may be absent or represented by an offline profile. A direct strike can have a `machine()` without a projectile.
+
+### Impact reactions
+
+Use `ImpactReactions.register(id, handler)` for animation or custom movement after a direct hit, fragment, surface impact or blast. The server supplies `impact.velocityChangeMps()` in metres per second. Do not apply damage again.
+
+| Return value | What happens next |
+| --- | --- |
+| `PASS` | Try the next handler. |
+| `POSE` | Stop dispatch and apply the normal impulse. Use this for an animation. |
+| `MOTION` | Stop dispatch and let your handler take over motion. |
+
+The first result other than `PASS` wins. Axiomata skips handlers for `StructuralImpactTarget` and impulses below [the reaction threshold](Physics-Profiles#knockback-in-beta11).
+
+### Shot and impact effects
+
+Call the static methods on `me.mss1r.axiomata.ballistics.particle.ParticleEffects` from the server. For example, a shot at the default visual scale with a 160-block viewing range uses this call.
+
+```java
+ParticleEffects.muzzleBlast(level, muzzle, direction, 1.0, 160.0);
+```
+
+Use `rocketLaunch(level, origin, direction)` for each rocket in a volley. For `impactDust(level, point, axis, state, size, bounce)`, save the struck block state before the hit destroys it. Use the face normal for a direct impact and the outgoing direction for a ricochet. Air, liquids and non-positive sizes produce no dust.
+
+For dynamic lights, subscribe to `FlashEvents.SHOT` and `FlashEvents.BURST` on the client. A shot fires its callback before nearby clouds merge. Each rocket explosion or incendiary burst emits one flash at its centre, regardless of how many smoke sprites it draws.
 
 ## Add a drawable blueprint
 
@@ -52,15 +113,13 @@ public BuildProgress buildProgress() {
 }
 ```
 
-Axiomata keeps the rest: it saves the progress with the entity, sends it to every player who sees the entity, so `isFullyBuilt()` and `constructionStatus()` answer on the client too, and while the result is unfinished it:
+Axiomata saves progress with the entity and syncs it to tracking players. Clients can read `isFullyBuilt()` and `constructionStatus()`.
 
-- lets nobody ride it, sets its riders down when a finished result is taken apart, and ignores every interaction but the construction hammer;
-- keeps it where it was placed, with no velocity building up;
-- makes its built sections solid and its built ladders climbable, whatever its finished geometry is, when it is a `CollidableStructure`;
-- counts a hammer blow only when it lands on the section being built, placing the markup by the entity's position and yaw when it has no collision geometry;
-- leaves debris when it is destroyed (`RemovalReason.KILLED`): a quarter of what the built stages took and half of what was paid for the stage under way.
+During construction the entity stays in place and only accepts hammer interactions. Players can climb and collide with finished sections of a `CollidableStructure`. Hammer hits must land on the current section.
 
-The entity only blocks what is its own finished gameplay, such as firing or animation. Override these hooks where needed:
+Players cannot mount an unfinished entity. Starting dismantling dismounts any riders. If the entity is killed mid-build, it drops a quarter of the materials spent on finished stages and half of those spent on the current stage.
+
+Check `isFullyBuilt()` before enabling actions specific to your entity, such as firing.
 
 | Hook | Purpose |
 | --- | --- |

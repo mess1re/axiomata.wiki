@@ -92,10 +92,21 @@ A material key is an item ID, or a tag ID with `#` in front. A tag accepts any i
 
 Tag names use language keys of the form `tag.item.<namespace>.<path>`, with slashes in the path replaced by dots. For example, `#example:materials/timber` uses `tag.item.example.materials.timber`.
 
-Taking down a stage that was paid for but not finished gives back the items that were taken for it. A stage that already stands gives a tag back as its `returns` item, or as the first item of the tag when `returns` does not name one:
+Dismantling an unfinished stage refunds the exact items used. For a completed stage, each tag defaults to the first item in that tag. Set `returns` alongside `stages` to choose the refund instead.
 
 ```json
-"returns": { "#minecraft:logs": "minecraft:oak_log", "#minecraft:planks": "minecraft:oak_planks" }
+{
+  "formatVersion": 3,
+  "result": { "item": "example:machine_spawner", "entity": "example:machine" },
+  "stages": [
+    { "section": "frame", "hits": 8,
+      "materials": { "#minecraft:logs": 2, "#minecraft:planks": 4 } }
+  ],
+  "returns": {
+    "#minecraft:logs": "minecraft:oak_log",
+    "#minecraft:planks": "minecraft:oak_planks"
+  }
+}
 ```
 
 Within one stage each item pays for one material only. Materials named by an item are paid first, so `{ "minecraft:oak_log": 6, "#minecraft:logs": 4 }` needs ten logs, six of them oak.

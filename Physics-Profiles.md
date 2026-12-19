@@ -1,6 +1,6 @@
 Projectile and block-material catalogs are supplied by the mod using Axiomata. That mod chooses their directories, IDs, format version and reload validation. Keep its documented namespace and path when overriding a profile: `axiomata:example` does not replace `siegeworks:example`.
 
-Axiomata also loads shared [structure damage](#structure-damage), [armour impact](#armour-impacts) and [impact rules](#impact-rules) profiles itself. These are separate from a consuming mod's projectile catalog.
+Axiomata also loads [materials](#impact-materials), [entity assignments](#entity-materials), [structure damage](#structure-damage), [armour impact](#armour-impacts) and [impact rules](#impact-rules) profiles itself. These are separate from a consuming mod's projectile catalog.
 
 ## Projectile profiles
 
@@ -40,6 +40,7 @@ Axiomata also loads shared [structure damage](#structure-damage), [armour impact
 | `directHit.damage` | Optional direct-hit HP at the reference speed. Otherwise the launcher supplies it. |
 | `directHit.referenceSpeed` | Optional reference speed in m/s; positive. Otherwise the launcher's reference speed is used. |
 | `directHit.armorPiercing` | Armour mitigation bypass, 0–1. Default `0`. |
+| `directHit.disablesShield` | Beta.11. Stop an accepted shield block after contact and give the player a 100-tick cooldown. Default `false`. |
 | `directHit.damageType` | Registered damage type ID. Default `minecraft:thrown`. |
 | `blast.energy` | Explosive energy in joules; default `0`. |
 | `blast.radius`, `blast.damage` | Area HP damage radius in blocks and damage in HP. Both must be positive together, or both zero. |
@@ -52,7 +53,11 @@ Direct HP damage scales as `damage × (impact speed / reference speed)²`. It is
 
 ### Impact materials
 
-Every supplied `material` or `impactMaterial` object contains all seven coefficients:
+In beta.11, profiles loaded through `MaterialProfileLoader` accept a material ID wherever they accept a full `material`, `impactMaterial` or `bodyMaterial` object. For example, use `"material": "axiomata:wood"` to share a definition between a hull and a shield. A mod that decodes the JSON directly with the codec still needs the full object.
+
+Built-in IDs use the `axiomata` namespace. They include `wood`, `stone`, `clay`, `iron`, `iron_plate`, `leather`, `chainmail`, `golden`, `diamond` and `netherite`.
+
+To define `example:oak`, put the seven coefficients below in `data/example/definitions/materials/oak.json`. Use the same fields for an inline material.
 
 | Field | Meaning |
 | --- | --- |
@@ -65,6 +70,28 @@ Every supplied `material` or `impactMaterial` object contains all seven coeffici
 | `ejectionFraction` | Share of available energy used to eject fragments, 0–1. |
 
 All coefficients except `ejectionFraction` must be positive; every value must be finite. The bundled values are gameplay approximations.
+
+The optional `ricochetSurface` field accepts `wood`, `metal`, `stone`, `soft`, `none` or `auto` (default). The projectile mod decides how to handle each surface. In Siegeworks, `auto` can infer a surface from a block. For an entity, choose a surface explicitly if you want shots to bounce.
+
+## Entity materials
+
+Beta.11 can assign a material to an entity from another mod. For a wooden cart with an iron frame, create `data/example/definitions/entity_materials/cart.json`.
+
+```json
+{
+  "entity": "example:cart",
+  "material": "axiomata:wood",
+  "groups": {
+    "frame": "axiomata:iron"
+  }
+}
+```
+
+`frame` must match a collision group supplied by the entity. Omit `groups` for a single hitbox. Unlisted parts use the rule's main material.
+
+To target an entity type tag, replace `"entity": "example:cart"` with `"tag": "example:carts"` (no `#`). An exact entity rule wins over any tag rule. Within each set, higher `priority` wins (default `0`), then the first rule ID in alphabetical order. Only one rule applies.
+
+Without a rule, `EntityMaterials.resolve` asks the entity's `StructuralImpactTarget` implementation, then falls back to wood for a `CollidableStructure`. A material assignment does not create collision groups or change the entity's HP multipliers.
 
 ## Block materials
 
@@ -87,7 +114,7 @@ Each rule selects either one `block` or one `tag`, never both, and supplies at l
 | `fractureEnergy` | Energy to fracture a cubic metre of solid material, J/m³; positive. Overrides the consuming mod's default. |
 | `projectileResistance` | Resistance compared with projectile `hardness`, non-negative. Defaults to vanilla blast resistance. |
 | `priority` | Integer rule priority, default `0`. A consuming mod may require it explicitly for tag rules. |
-| `impactMaterial` | Optional complete material object for physical impacts and secondary fragments. |
+| `impactMaterial` | Material for physical impacts and fragments. See [Impact materials](#impact-materials). |
 
 A tag selector can use `"tag": "#minecraft:stone_bricks"` or the bare tag ID. Exact block rules take precedence over tag rules. Within each group, higher priority wins; equal priorities are ordered by rule ID. Only the first matching rule is used. Omitted fields use the default calculation, rather than another rule's values.
 
@@ -136,6 +163,8 @@ Path: `data/<namespace>/definitions/armor_impacts/<item_id>.json`. The profile I
 
 `areaM2` is the effective panel area in m² and `thicknessM` its thickness along the surface normal in metres. Both must be positive and finite. Together with the material they describe physical resistance for projectile and fragment impacts. Axiomata includes profiles for vanilla armour. There is no `formatVersion` field.
 
+In beta.11, shields use the same directory. To change the vanilla shield, put a profile in `data/minecraft/definitions/armor_impacts/shield.json`. A shield without a profile uses wood, an area of 0.5 m² and a thickness of 0.04 m. [Shield disabling](Ballistics#shields-and-ricochets) is a projectile setting.
+
 ## Impact rules
 
 Override `data/axiomata/definitions/impact_rules/default.json` to change shared secondary-damage and fallback body approximations:
@@ -148,6 +177,17 @@ Override `data/axiomata/definitions/impact_rules/default.json` to change shared 
   "bodyReferenceMassKg": 70,
   "bodyReferenceBoxVolumeM3": 0.648,
   "fallbackArmorThicknessPerPointM": 0.0003,
+  "impulse": {
+    "minimumSurfaceEnergyJ": 10000,
+    "minimumSurfaceMomentumNs": 100,
+    "surfaceEnergyShare": 0.01,
+    "blastEnergyShare": 0.04,
+    "referenceEnergyJ": 200000,
+    "referenceRadiusM": 3,
+    "maximumRadiusM": 8,
+    "maximumVelocityChangeMps": 12,
+    "reactionThresholdMps": 3
+  },
   "bodyMaterial": {
     "density": 1000,
     "strength": 300000,
@@ -161,6 +201,12 @@ Override `data/axiomata/definitions/impact_rules/default.json` to change shared 
 ```
 
 Secondary damage uses the reference HP multiplied by `(energy / reference energy)^exponent`. Body mass is estimated from the entity's box volume relative to the reference volume and mass. Armour without an authored profile uses the thickness-per-armour-point approximation. These are fallback gameplay models. All six scalar settings must be positive and finite. `bodyMaterial` may be omitted to use the bundled flesh material. There is no `formatVersion` field.
+
+### Knockback in beta.11
+
+Surface impacts need to reach both `minimumSurfaceEnergyJ` and `minimumSurfaceMomentumNs` to push nearby entities. The energy shares control how much energy goes into motion, from `0` to `1`. The two reference values set the scale of the affected radius. `maximumRadiusM` caps the radius and `maximumVelocityChangeMps` caps the velocity change.
+
+`reactionThresholdMps` controls when [reaction handlers](Developer-Integration#impact-reactions) run. Smaller impulses still move the target. Omit `impulse` or any of its fields to use the defaults above.
 
 ## Updating custom profiles
 

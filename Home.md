@@ -10,6 +10,15 @@ The geometry supports interaction, moving surfaces, climbing and pathfinding. Co
 
 See [Ballistics](Ballistics) for flight and impact mechanics, and [Physics Profiles](Physics-Profiles) for projectile and material settings.
 
+## What's new in beta.11
+
+[Development build](https://github.com/mess1re/axiomata/tree/491a21daa1b40d3910a45346b975e02290d279c5) · [Changelog](https://github.com/mess1re/axiomata/blob/491a21daa1b40d3910a45346b975e02290d279c5/CHANGELOG.md)
+
+- [Draw directly on the table with Diegesis](Blueprint-Construction#drawing-with-diegesis).
+- [Disable selected blueprints](Commands-and-Configuration#disabling-blueprints) or [hide structural cracks](Commands-and-Configuration#structural-cracks).
+- [Assign materials to an entity or its parts](Physics-Profiles#entity-materials) and [configure shield hits](Ballistics#shields-and-ricochets).
+- [Update a mod built against beta.10](Developer-Integration#updating-from-beta10).
+
 ## Requirements
 
 | Minecraft | Loaders | Java |

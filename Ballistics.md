@@ -28,15 +28,23 @@ Living targets use body and armour impact approximations. Authored armour profil
 
 A receiving structure can separately scale HP loss by damage category through `StructureDamage`. A bolt, fragment and explosion can therefore have different effects on the same machine without changing its penetration material.
 
+## Shields and ricochets
+
+In beta.11, Minecraft or the loader must first accept the shield block. Axiomata then calculates how much energy the shield absorbs. A shot that passes through meets the armour and body at its remaining speed. A stopped shot can embed or deflect, depending on the projectile and the surface.
+
+`directHit.disablesShield` ends blocking after contact. It does not force the projectile through the shield. For example, a bolt can stop in the shield and still put it on cooldown.
+
+A projectile must opt into deflection. After a bounce it can hit another surface in the same tick using the time left in its flight. See [entity materials](Physics-Profiles#entity-materials) to give a machine's wooden and metal parts different responses.
+
 ## Secondary fragments
 
 Impacts can release fragments from the projectile and struck material. Explosive projectiles can also fragment a configured portion of their casing. Fragment mass and kinetic energy come from a bounded budget; the same energy is not spent again for every fragment.
 
-Fragments travel through the world and check cover and targets along their paths. Their damage depends on the remaining energy and target resistance. This replaces the former solid-impact shock radius; solid shot can release fragments without an explosive charge.
+Fragments travel through the world and check cover and targets along their paths. Their damage depends on the remaining energy and target resistance. The chips drawn by the client are visual effects. Only the server simulates damaging fragments.
 
 ## Cracks and debris
 
-Block damage accumulates at each position and uses the vanilla break-stage overlay. It is saved with the world and does not heal over time. Removing the block or changing its state clears its damage.
+Block damage accumulates at each position. In beta.11, [structural cracks](Commands-and-Configuration#structural-cracks) can be hidden independently of the mining animation. It is saved with the world and does not heal over time. Removing the block or changing its state clears its damage.
 
 Destroyed blocks may produce flying debris. Limiting debris does not change block destruction or projectile damage.
 

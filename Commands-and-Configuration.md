@@ -38,6 +38,25 @@ Section: `[construction]`
 
 Minecraft runs at 20 ticks per second. Restart the world or server after editing the file.
 
+## Disabling blueprints
+
+In beta.11, add blueprint IDs to the existing `[construction]` section of `axiomata-server.toml`.
+
+```toml
+disabledBlueprints = ["example:cart", "example:tower"]
+```
+
+Use the blueprint ID from `/axiomata blueprint give`, even when the result item has a different ID. The server blocks drawing and using those plans, including copies already in inventories. Existing builds keep their definitions. Set the list to `[]` to allow all plans again.
+
+## Structural cracks
+
+In beta.11, set `showBlockDamage = false` under `[blockDamage]` in one of these files.
+
+- **Just for you** — `config/axiomata-client.toml`
+- **For everyone** — `<world>/serverconfig/axiomata-ballistics-server.toml`
+
+Both default to `true`. The client can hide cracks even when the server sends them. If the server disables them, clients cannot turn them back on. Blocks still take damage, break and release debris. Normal mining cracks are unaffected.
+
 ## Config updates
 
 Both server and client configs include `configVersion = 1`. It is the config layout version, not the mod version; leave it unchanged. Existing unversioned configs receive the field and any missing settings without resetting valid construction values. Updating does not require deleting the files. Changed defaults do not overwrite existing values.
@@ -50,4 +69,4 @@ File: `config/axiomata-client.toml`
 
 Under `[updates]`, `showNotice` defaults to `true`. When a newer version is available, the client shows one clickable download link in chat per game launch. It does not download or install a jar.
 
-Set `showNotice = false` to hide the message. The loader's global version-check setting controls the network check and standard Mods-screen indicator; this setting only controls the chat message.
+Set `showNotice = false` to hide the message. On Fabric this also skips Axiomata's update request. On Forge and NeoForge the loader controls the check and the Mods screen indicator.

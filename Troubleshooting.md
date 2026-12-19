@@ -20,8 +20,10 @@ The pen travelled too far away from the guide. Insert another sheet and trace mo
 
 ## A blueprint does not open
 
-- Put the blueprint in the off hand.
-- Put the Axiomata construction hammer in the main hand.
+In beta.11, check [disabledBlueprints](Commands-and-Configuration#disabling-blueprints) on the server. A plan can still be in your inventory after an administrator disables it.
+
+- For field construction, hold the blueprint in the off hand and a construction hammer in the main hand.
+- For item assembly, use the blueprint in either hand. No hammer is required.
 - Verify that the blueprint's definition still exists after the last data-pack reload.
 
 ## Start Construction is disabled

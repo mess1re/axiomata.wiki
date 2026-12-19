@@ -1,3 +1,14 @@
+## Draw a blueprint
+
+In the standard menu, choose a plan on the left. The right panel lists what you will need to build it. To draw it, you only need one paper and one [ink block](Items-and-Recipes#ink).
+
+1. Right-click the paper and ink slots to fill them from your inventory. Left-click a filled slot to take its item back.
+2. Hold the left mouse button and follow the outline in the middle. Release it between strokes.
+3. Click the result slot to collect the blueprint. Take the empty inkwell from the ink slot.
+
+<details>
+<summary>Table layout in beta.10</summary>
+
 ![Drawing table interface](images/drawing-table.png)
 
 | Marker | Area |
@@ -11,16 +22,23 @@
 | **7** | Outline coverage |
 | **8** | Mistake budget used |
 
-## Draw a blueprint
+</details>
 
-1. Open a drawing table.
-2. Select a blueprint from the list.
-3. Right-click the paper frame to insert one sheet of paper.
-4. Right-click the ink frame to insert one ink block.
-5. Hold the left mouse button and trace the black guide until the sheet is complete.
-6. Click the result frame to take the blueprint.
+## Drawing with Diegesis
 
-Taking the result consumes one paper and one ink block and leaves an empty inkwell. Left-click a filled paper or ink frame to return that item. Once drawing begins, the blueprint selection remains locked until the sheet is removed, completed or ruined.
+In beta.11, installing Diegesis lets you work directly on the table.
+
+1. Click the book on the left. Scroll to turn pages, then click the plan you want.
+2. Right-click the scroll spot on the right to put down a sheet of paper. Drag the scroll to the middle with the left mouse button and release it to unroll the sheet.
+3. Click the inkwell spot to place ink, then click the inkwell to take the quill.
+4. Hold the left mouse button to trace. Scroll over the sheet or press **Z** to zoom. When the tip runs dry, click the inkwell to dip it again.
+5. Click the finished plan to collect it. Right-click while holding the quill to put it back.
+
+![Tracing a Siegeworks blueprint with the table zoomed in](images/diegesis-drawing.png)
+
+If you spoil the sheet, put the quill back and right-click the scroll spot to start again. You can reuse the ink.
+
+## Finishing a drawing
 
 The sheet is accepted at 99.75% coverage. Small gaps left between strokes fill in when the pen is lifted, and from 90% coverage the parts still to ink pulse on the sheet. Drawing away from the guide uses the mistake budget; exceeding it destroys the paper. A completed blueprint records its author and drawing quality.
 
