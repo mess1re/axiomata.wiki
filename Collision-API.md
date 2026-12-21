@@ -36,7 +36,7 @@ Use `StructureTerrainCollision.clampMovement` before moving a structure through 
 
 ## Supported load
 
-In beta.11, call `StructureLoad.supportedMassKg(this)` on the server from an entity implementing `CollidableStructure`. The total includes passengers and structures resting on the entity, including their passengers and stacked loads. Each entity counts once. The supporting entity's own mass is excluded.
+In beta.11, call `StructureLoad.supportedMassKg(this)` on the server from an entity implementing `CollidableStructure`. The total includes passengers and structures resting on the entity, including their passengers and stacked loads. Each entity counts once. A structure with one wheel on the deck counts at full mass unless it also rests on terrain. The supporting entity's own mass is excluded.
 
 For an entity type `example:cart`, set its load in `data/example/definitions/entity_masses/cart.json`.
 

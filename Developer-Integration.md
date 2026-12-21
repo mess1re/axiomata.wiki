@@ -19,7 +19,7 @@ On Fabric also declare Fabric API and Forge Config API Port. Match the Minecraft
 
 ## Updating from beta.10
 
-For [beta.11](https://github.com/mess1re/axiomata/releases/tag/0.1.0-beta.11), set `axiomataVersion` to `0.1.0-beta.11`.
+For [beta.12](https://github.com/mess1re/axiomata/releases/tag/0.1.0-beta.12), set `axiomataVersion` to `0.1.0-beta.12`.
 
 - Remove your `ParticleSet`, provider registration and `ImpactResolver.Environment.particles()`. Axiomata registers the [particle types and sprites](#shot-and-impact-effects) on all loaders.
 - Replace `MuzzleProfile` with a visual scale and a viewing range in blocks. The client chooses the particle count.

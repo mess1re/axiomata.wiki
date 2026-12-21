@@ -46,7 +46,7 @@ In beta.11, add blueprint IDs to the existing `[construction]` section of `axiom
 disabledBlueprints = ["example:cart", "example:tower"]
 ```
 
-Use the blueprint ID from `/axiomata blueprint give`, even when the result item has a different ID. The server blocks drawing and using those plans, including copies already in inventories. Existing builds keep their definitions. Set the list to `[]` to allow all plans again.
+Use the blueprint ID from `/axiomata blueprint give`, even when the result item has a different ID. Disabled plans disappear from the drawing table after the catalog syncs. Players keep existing copies but cannot start new builds with them. Existing builds keep their definitions. Set the list to `[]` to allow all plans again.
 
 ## Structural cracks
 

@@ -1,5 +1,7 @@
 ## Draw a blueprint
 
+When placing the table, leave one free block to your left for its other half.
+
 In the standard menu, choose a plan on the left. The right panel lists what you will need to build it. To draw it, you only need one paper and one [ink block](Items-and-Recipes#ink).
 
 1. Right-click the paper and ink slots to fill them from your inventory. Left-click a filled slot to take its item back.

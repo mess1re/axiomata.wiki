@@ -20,7 +20,7 @@ The pen travelled too far away from the guide. Insert another sheet and trace mo
 
 ## A blueprint does not open
 
-In beta.11, check [disabledBlueprints](Commands-and-Configuration#disabling-blueprints) on the server. A plan can still be in your inventory after an administrator disables it.
+In beta.11, check [disabledBlueprints](Commands-and-Configuration#disabling-blueprints) on the server. A disabled plan stays in your inventory, but you cannot use it to start construction.
 
 - For field construction, hold the blueprint in the off hand and a construction hammer in the main hand.
 - For item assembly, use the blueprint in either hand. No hammer is required.
