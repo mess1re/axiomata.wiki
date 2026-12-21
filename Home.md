@@ -10,15 +10,12 @@ The geometry supports interaction, moving surfaces, climbing and pathfinding. Co
 
 See [Ballistics](Ballistics) for flight and impact mechanics, and [Physics Profiles](Physics-Profiles) for projectile and material settings.
 
-## What's new in beta.12
+## What's new in beta.11
 
-Siegeworks beta.12 requires Axiomata beta.12 on the client and server. Siegeworks beta.11 requires Axiomata beta.10.
+Siegeworks beta.12 requires Axiomata beta.11 on the client and server. Siegeworks beta.11 requires Axiomata beta.10.
 
 - Unfinished drawings survive a temporary blueprint ban.
 - Construction previews follow changes to build permissions.
-
-## Beta.11
-
 - [Draw directly on the table with Diegesis](Blueprint-Construction#drawing-with-diegesis).
 - [Disable selected blueprints](Commands-and-Configuration#disabling-blueprints) or [hide structural cracks](Commands-and-Configuration#structural-cracks).
 - [Assign materials to an entity or its parts](Physics-Profiles#entity-materials) and [configure shield hits](Ballistics#shields-and-ricochets).
